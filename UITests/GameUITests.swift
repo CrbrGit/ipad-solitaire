@@ -62,6 +62,7 @@ final class GameUITests: Driver {
         tap(app, "finish-game")
         XCTAssert(element(app, "finish-message").waitForExistence(timeout: 20))
         keep("won")
+        keepShow("won-show")
         tap(app, "done")
         wait("the game is over") { !self.element(app, "continue").exists && self.element(app, "start").exists }
         pages(app, "Results", "Settings", shot: "en")
