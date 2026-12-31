@@ -35,7 +35,7 @@ final class BoardState {
     @discardableResult fileprivate func make(_ move: Move, _ session: Session) -> Bool {
         let taken = session.game.table.taken(move) ?? []
         guard !session.isOver, session.game.table.allows(move) else { return false }
-        withAnimation(.easeOut(duration: 0.2)) {
+        animate(.easeOut(duration: 0.2)) {
             session.game.play(move)
             raise(move == .stock ? Array(session.game.table.waste.suffix(session.game.draw)) : taken)
         }
@@ -109,7 +109,7 @@ final class BoardState {
         let past = session.game.past
         Task {
             let good = await Self.lastGood(past)
-            withAnimation(.easeOut(duration: 0.25)) { while session.game.past.count > good, session.game.undo() {} }
+            animate(.easeOut(duration: 0.25)) { while session.game.past.count > good, session.game.undo() {} }
             plan = []
             session.changed()
             isBusy = false
@@ -294,7 +294,7 @@ struct BoardView: View {
         // Any foundation will do, and there it goes before the column below.
         let isAbove = point.y < places.top + places.height * 0.7 && point.x > places.x(3) - places.width * 0.6
         let best = (isAbove ? moves.first { if case .toFoundation = $0 { true } else { false } } : nil) ?? moves.filter { covered($0) > 0 }.max { covered($0) < covered($1) }
-        withAnimation(.easeOut(duration: 0.2)) {
+        animate(.easeOut(duration: 0.2)) {
             board.raise(drag.cards)
             board.drag = nil
             if let best { board.make(best, session) }
