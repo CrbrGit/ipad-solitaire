@@ -52,7 +52,7 @@ final class GameUITests: Driver {
         drag(app, 34, to: point(app, "card-35", 0.3))
         XCTAssertEqual(pill(app, "moves"), "133 moves")
         tap(app, "hint")
-        sleep(1)
+        XCTAssert(app.descendants(matching: .any).matching(NSPredicate(format: "value == 'Hint'")).firstMatch.waitForExistence(timeout: 10), "the hint is shown")
         keep("hint")
     }
 

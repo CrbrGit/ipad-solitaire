@@ -240,11 +240,12 @@ struct BoardView: View {
         return CardView(card: spot.card, isOpen: spot.isOpen, width: places.width, isHinted: board.hinted.contains(mark), hasShadow: !spot.isCovered)
             .modifier(Shake(trigger: board.refused == mark ? board.refusals : 0))
             .accessibilityElement(children: .ignore)
-            .accessibilityLabel(spot.card.name)
+            .accessibilityLabel(spot.isOpen ? spot.card.name : Text("Stock"))
+            .accessibilityValue(board.hinted.contains(mark) ? Text("Hint") : Text(verbatim: ""))
             .accessibilityAddTraits(.isButton)
             .accessibilityAction { tap(spot.card) }
             .accessibilityIdentifier("card-\(spot.card.number)")
-            .accessibilityHidden(!spot.isPlayable)
+            .accessibilityHidden(!spot.isPlayable && !board.hinted.contains(mark))
             .offset(x: spot.point.x + offset.width, y: spot.point.y + offset.height)
             .zIndex(index.map { 300 + Double($0) } ?? (isRaised ? 100 : 0) + spot.level + 1)
     }
